@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>駅を追加する</title>
+</head>
+<body>
+    <form action="/keiyo2_add">
+        <label for="code">駅番号</label>
+        <input type="text" name="code" id="code" required><br>
+
+        <label for="name">駅名</label>
+        <input type="text" name="name" id="name" required><br>
+
+        <label for="change">乗り換え路線</label>
+        <input type="text" name="change" id="change"><br>
+
+        <label for="passengers">乗降人員</label>
+        <input type="number" name="passengers" id="passengers" required><br>
+
+        <label for="distance">布施からの距離</label>
+        <input type="number" step="0.1" name="distance" id="distance" required><br>
+
+        <input type="submit" value="登録">
+    </form>
+</body>
+</html>
