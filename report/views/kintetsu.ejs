@@ -8,10 +8,10 @@
   <h2>近鉄奈良線の駅（東大阪市内）</h2>
   <table>
     <tr><th>ID</th><th>駅番号</th><th>駅名</th></tr>
-      <% for( let row of data ) { %>
-        <tr><td><%= row.id %></td>
-        <td><%= row.code %></td>
-        <td><%= row.name %></td></tr>
+      <% for( let i = 0; i < data.length; i++ ) { %>
+        <tr><td><%= data[i].id %></td>
+        <td><%= data[i].code %></td>
+        <td><a href="/kintetsu/<%= i %>"><%= data[i].name %></a></td></tr>
       <% } %>
   </table>
 </body>

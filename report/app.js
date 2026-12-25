@@ -30,4 +30,10 @@ app.get("/kintetsu", (req, res) => {
   res.render('kintetsu', { data: station });
 });
 
+// 詳細表示（Read）
+app.get("/kintetsu/:number", (req, res) => {
+  let number = req.params.number;
+  res.render('kintetsu_detail', { data: station[number] });
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
