@@ -53,6 +53,19 @@ app.post("/kintetsu/update/:number", (req, res) => {
   res.redirect("/kintetsu");
 });
 
+// 削除確認画面の表示
+app.get("/kintetsu/delete/:number", (req, res) => {
+  let number = req.params.number;
+  res.render('kintetsu_delete', { data: station[number], number: number });
+});
+
+// 削除（Delete）
+app.post("/kintetsu/delete/:number", (req, res) => {
+  let number = req.params.number;
+  station.splice(number, 1);
+  res.redirect("/kintetsu");
+});
+
 // 新規登録（Create）
 app.post("/kintetsu", (req, res) => {
   // 新しいIDを決める（今あるIDの最大値 + 1）
