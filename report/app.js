@@ -8,6 +8,12 @@ app.set('views', __dirname + '/views');
 app.use("/public", express.static(__dirname + "/public"));
 app.use(express.urlencoded({ extended: true }));
 
+
+// トップページ
+app.get("/", (req, res) => {
+  res.render('index');
+});
+
 // 近鉄奈良線のうち，東大阪市内にある駅（布施駅〜石切駅）
 // distance は布施駅からの営業キロ（km），passengers は1日乗降人員（人）
 let station = [
