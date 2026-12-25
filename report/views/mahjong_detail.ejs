@@ -1,0 +1,18 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.date %> の対局</title>
+</head>
+<body>
+  <h2><%= data.date %> の対局</h2>
+  <table>
+    <tr><th>日付</th><td><%= data.date %></td></tr>
+    <tr><th>ルール</th><td><%= data.rule %></td></tr>
+    <tr><th>順位</th><td><%= data.rank %> 位</td></tr>
+    <tr><th>最終持ち点</th><td><%= data.score %> 点</td></tr>
+    <tr><th>メモ</th><td><%= data.memo %></td></tr>
+  </table>
+  <p><a href="/mahjong">一覧に戻る</a></p>
+</body>
+</html>

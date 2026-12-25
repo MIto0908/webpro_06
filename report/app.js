@@ -181,4 +181,32 @@ app.post("/game", (req, res) => {
   res.redirect("/game");
 });
 
+
+
+
+
+// 雀魂の対局記録
+// rule は「東風戦」か「半荘戦」，rank は1〜4位，score は最終持ち点
+let mahjong = [
+  { id:1, date:"2026-12-18", rule:"半荘戦", rank:1, score:42300, memo:"親の跳満が入った" },
+  { id:2, date:"2026-12-19", rule:"東風戦", rank:3, score:21500, memo:"" },
+  { id:3, date:"2026-12-20", rule:"半荘戦", rank:2, score:31800, memo:"" },
+  { id:4, date:"2026-12-21", rule:"東風戦", rank:4, score:8600,  memo:"放銃が多かった" },
+  { id:5, date:"2026-12-22", rule:"半荘戦", rank:1, score:48700, memo:"" },
+  { id:6, date:"2026-12-23", rule:"東風戦", rank:2, score:28400, memo:"" },
+  { id:7, date:"2026-12-24", rule:"半荘戦", rank:4, score:12900, memo:"ラス親で捲られた" },
+  { id:8, date:"2026-12-25", rule:"半荘戦", rank:3, score:23100, memo:"" },
+];
+
+// 一覧表示（Read）
+app.get("/mahjong", (req, res) => {
+  res.render('mahjong', { data: mahjong });
+});
+
+// 詳細表示（Read）
+app.get("/mahjong/:number", (req, res) => {
+  let number = req.params.number;
+  res.render('mahjong_detail', { data: mahjong[number], number: number });
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
