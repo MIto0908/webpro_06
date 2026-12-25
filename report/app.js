@@ -181,21 +181,18 @@ app.post("/game", (req, res) => {
   res.redirect("/game");
 });
 
-
-
-
-
 // 雀魂の対局記録
 // rule は「東風戦」か「半荘戦」，rank は1〜4位，score は最終持ち点
+// yaku と point はその対局で一番良かった和了の役と点数
 let mahjong = [
-  { id:1, date:"2026-12-18", rule:"半荘戦", rank:1, score:42300, memo:"親の跳満が入った" },
-  { id:2, date:"2026-12-19", rule:"東風戦", rank:3, score:21500, memo:"" },
-  { id:3, date:"2026-12-20", rule:"半荘戦", rank:2, score:31800, memo:"" },
-  { id:4, date:"2026-12-21", rule:"東風戦", rank:4, score:8600,  memo:"放銃が多かった" },
-  { id:5, date:"2026-12-22", rule:"半荘戦", rank:1, score:48700, memo:"" },
-  { id:6, date:"2026-12-23", rule:"東風戦", rank:2, score:28400, memo:"" },
-  { id:7, date:"2026-12-24", rule:"半荘戦", rank:4, score:12900, memo:"ラス親で捲られた" },
-  { id:8, date:"2026-12-25", rule:"半荘戦", rank:3, score:23100, memo:"" },
+  { id:1, date:"2026-12-18", rule:"半荘戦", rank:1, score:42300, yaku:"リーチ・ツモ・ドラ3",         point:18000, memo:"親の跳満が入った" },
+  { id:2, date:"2026-12-19", rule:"東風戦", rank:3, score:21500, yaku:"タンヤオ・ドラ1",             point:2000,  memo:"" },
+  { id:3, date:"2026-12-20", rule:"半荘戦", rank:2, score:31800, yaku:"リーチ・ドラ2",               point:5200,  memo:"" },
+  { id:4, date:"2026-12-21", rule:"東風戦", rank:4, score:8600,  yaku:"リーチのみ",                   point:1000,  memo:"放銃が多かった" },
+  { id:5, date:"2026-12-22", rule:"半荘戦", rank:1, score:48700, yaku:"リーチ・一発・ツモ・裏ドラ2", point:8000,  memo:"" },
+  { id:6, date:"2026-12-23", rule:"東風戦", rank:2, score:28400, yaku:"役牌・ドラ2",                 point:3900,  memo:"" },
+  { id:7, date:"2026-12-24", rule:"半荘戦", rank:4, score:12900, yaku:"ピンフ・ツモ",                 point:1500,  memo:"ラス親で捲られた" },
+  { id:8, date:"2026-12-25", rule:"半荘戦", rank:3, score:23100, yaku:"混一色・役牌",                 point:7700,  memo:"" },
 ];
 
 // 一覧表示（Read）
