@@ -33,7 +33,24 @@ app.get("/kintetsu", (req, res) => {
 // 詳細表示（Read）
 app.get("/kintetsu/:number", (req, res) => {
   let number = req.params.number;
-  res.render('kintetsu_detail', { data: station[number] });
+  res.render('kintetsu_detail', { data: station[number], number: number });
+});
+
+// 編集画面の表示
+app.get("/kintetsu/edit/:number", (req, res) => {
+  let number = req.params.number;
+  res.render('kintetsu_edit', { data: station[number], number: number });
+});
+
+// 更新（Update）
+app.post("/kintetsu/update/:number", (req, res) => {
+  let number = req.params.number;
+  station[number].code = req.body.code;
+  station[number].name = req.body.name;
+  station[number].change = req.body.change;
+  station[number].passengers = Number(req.body.passengers);
+  station[number].distance = Number(req.body.distance);
+  res.redirect("/kintetsu");
 });
 
 // 新規登録（Create）
