@@ -110,5 +110,54 @@ app.get("/game/:number", (req, res) => {
   res.render('game_detail', { data: game[number], number: number });
 });
 
+// 編集画面の表示
+app.get("/game/edit/:number", (req, res) => {
+  let number = req.params.number;
+  res.render('game_edit', { data: game[number], number: number });
+});
+
+// 更新（Update）
+app.post("/game/update/:number", (req, res) => {
+  let number = req.params.number;
+  game[number].title = req.body.title;
+  game[number].platform = req.body.platform;
+  game[number].genre = req.body.genre;
+  game[number].release = Number(req.body.release);
+  game[number].status = req.body.status;
+  game[number].rating = Number(req.body.rating);
+  res.redirect("/game");
+});
+
+// 削除確認画面の表示
+app.get("/game/delete/:number", (req, res) => {
+  let number = req.params.number;
+  res.render('game_delete', { data: game[number], number: number });
+});
+
+// 削除（Delete）
+app.post("/game/delete/:number", (req, res) => {
+  let number = req.params.number;
+  game.splice(number, 1);
+  res.redirect("/game");
+});
+
+// 新規登録（Create）
+app.post("/game", (req, res) => {
+  // 新しいIDを決める（今あるIDの最大値 + 1）
+  let maxId = 0;
+  for( let row of game ) {
+    if( row.id > maxId ) maxId = row.id;
+  }
+  game.push({
+    id: maxId + 1,
+    title: req.body.title,
+    platform: req.body.platform,
+    genre: req.body.genre,
+    release: Number(req.body.release),
+    status: req.body.status,
+    rating: Number(req.body.rating)
+  });
+  res.redirect("/game");
+});
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));

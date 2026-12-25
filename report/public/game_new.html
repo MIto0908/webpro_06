@@ -1,0 +1,26 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>ゲームの新規登録</title>
+</head>
+<body>
+  <h2>ゲームの新規登録</h2>
+  <form action="/game" method="post">
+    <p>タイトル：<input type="text" name="title"></p>
+    <p>機種：<input type="text" name="platform"></p>
+    <p>ジャンル：<input type="text" name="genre"></p>
+    <p>発売年：<input type="number" name="release"></p>
+    <p>状態：
+      <select name="status">
+        <option value="プレイ中">プレイ中</option>
+        <option value="クリア">クリア</option>
+        <option value="積みゲー">積みゲー</option>
+      </select>
+    </p>
+    <p>評価：<input type="number" name="rating" min="1" max="5"> / 5</p>
+    <p><input type="submit" value="登録"></p>
+  </form>
+  <p><a href="/game">一覧に戻る</a></p>
+</body>
+</html>

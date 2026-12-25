@@ -13,7 +13,9 @@
     <tr><th>発売年</th><td><%= data.release %> 年</td></tr>
     <tr><th>状態</th><td><%= data.status %></td></tr>
     <tr><th>評価</th><td><%= data.rating %> / 5</td></tr>
-  </table>
+    </table>
+  <p><a href="/game/edit/<%= number %>">このゲームを編集する</a></p>
+  <p><a href="/game/delete/<%= number %>">このゲームを削除する</a></p>
   <p><a href="/game">一覧に戻る</a></p>
 </body>
 </html>

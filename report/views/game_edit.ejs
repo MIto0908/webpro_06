@@ -1,0 +1,26 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.title %> の編集</title>
+</head>
+<body>
+  <h2><%= data.title %> の編集</h2>
+  <form action="/game/update/<%= number %>" method="post">
+    <p>タイトル：<input type="text" name="title" value="<%= data.title %>"></p>
+    <p>機種：<input type="text" name="platform" value="<%= data.platform %>"></p>
+    <p>ジャンル：<input type="text" name="genre" value="<%= data.genre %>"></p>
+    <p>発売年：<input type="number" name="release" value="<%= data.release %>"></p>
+    <p>状態：
+      <select name="status">
+        <option value="プレイ中" <% if( data.status === "プレイ中" ) { %>selected<% } %>>プレイ中</option>
+        <option value="クリア" <% if( data.status === "クリア" ) { %>selected<% } %>>クリア</option>
+        <option value="積みゲー" <% if( data.status === "積みゲー" ) { %>selected<% } %>>積みゲー</option>
+      </select>
+    </p>
+    <p>評価：<input type="number" name="rating" min="1" max="5" value="<%= data.rating %>"> / 5</p>
+    <p><input type="submit" value="更新"></p>
+  </form>
+  <p><a href="/game">一覧に戻る</a></p>
+</body>
+</html>
