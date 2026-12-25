@@ -1,0 +1,19 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>駅の新規登録</title>
+</head>
+<body>
+  <h2>駅の新規登録</h2>
+  <form action="/kintetsu" method="post">
+    <p>駅番号：<input type="text" name="code"></p>
+    <p>駅名：<input type="text" name="name"></p>
+    <p>乗り換え：<input type="text" name="change"></p>
+    <p>1日乗降人員：<input type="number" name="passengers"></p>
+    <p>布施駅からの距離：<input type="text" name="distance"> km</p>
+    <p><input type="submit" value="登録"></p>
+  </form>
+  <p><a href="/kintetsu">一覧に戻る</a></p>
+</body>
+</html>

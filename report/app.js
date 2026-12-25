@@ -36,4 +36,22 @@ app.get("/kintetsu/:number", (req, res) => {
   res.render('kintetsu_detail', { data: station[number] });
 });
 
+// 新規登録（Create）
+app.post("/kintetsu", (req, res) => {
+  // 新しいIDを決める（今あるIDの最大値 + 1）
+  let maxId = 0;
+  for( let row of station ) {
+    if( row.id > maxId ) maxId = row.id;
+  }
+  station.push({
+    id: maxId + 1,
+    code: req.body.code,
+    name: req.body.name,
+    change: req.body.change,
+    passengers: Number(req.body.passengers),
+    distance: Number(req.body.distance)
+  });
+  res.redirect("/kintetsu");
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
