@@ -1,0 +1,19 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.date %> の対局を削除</title>
+</head>
+<body>
+  <h2>本当に削除しますか？</h2>
+  <table>
+    <tr><th>日付</th><td><%= data.date %></td></tr>
+    <tr><th>ルール</th><td><%= data.rule %></td></tr>
+    <tr><th>順位</th><td><%= data.rank %> 位</td></tr>
+  </table>
+  <form action="/mahjong/delete/<%= number %>" method="post">
+    <input type="submit" value="削除する">
+  </form>
+  <p><a href="/mahjong">やめる（一覧に戻る）</a></p>
+</body>
+</html>

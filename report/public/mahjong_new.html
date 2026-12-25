@@ -1,0 +1,33 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>対局の新規登録</title>
+</head>
+<body>
+  <h2>対局の新規登録</h2>
+  <form action="/mahjong" method="post">
+    <p>日付：<input type="date" name="date"></p>
+    <p>ルール：
+      <select name="rule">
+        <option value="東風戦">東風戦</option>
+        <option value="半荘戦">半荘戦</option>
+      </select>
+    </p>
+    <p>順位：
+      <select name="rank">
+        <option value="1">1位</option>
+        <option value="2">2位</option>
+        <option value="3">3位</option>
+        <option value="4">4位</option>
+      </select>
+    </p>
+    <p>最終持ち点：<input type="number" name="score"> 点</p>
+    <p>一番良かった和了の役：<input type="text" name="yaku"></p>
+    <p>その点数：<input type="number" name="point"> 点</p>
+    <p>メモ：<input type="text" name="memo"></p>
+    <p><input type="submit" value="登録"></p>
+  </form>
+  <p><a href="/mahjong">一覧に戻る</a></p>
+</body>
+</html>

@@ -206,4 +206,56 @@ app.get("/mahjong/:number", (req, res) => {
   res.render('mahjong_detail', { data: mahjong[number], number: number });
 });
 
+// 編集画面の表示
+app.get("/mahjong/edit/:number", (req, res) => {
+  let number = req.params.number;
+  res.render('mahjong_edit', { data: mahjong[number], number: number });
+});
+
+// 更新（Update）
+app.post("/mahjong/update/:number", (req, res) => {
+  let number = req.params.number;
+  mahjong[number].date = req.body.date;
+  mahjong[number].rule = req.body.rule;
+  mahjong[number].rank = Number(req.body.rank);
+  mahjong[number].score = Number(req.body.score);
+  mahjong[number].yaku = req.body.yaku;
+  mahjong[number].point = Number(req.body.point);
+  mahjong[number].memo = req.body.memo;
+  res.redirect("/mahjong");
+});
+
+// 削除確認画面の表示
+app.get("/mahjong/delete/:number", (req, res) => {
+  let number = req.params.number;
+  res.render('mahjong_delete', { data: mahjong[number], number: number });
+});
+
+// 削除（Delete）
+app.post("/mahjong/delete/:number", (req, res) => {
+  let number = req.params.number;
+  mahjong.splice(number, 1);
+  res.redirect("/mahjong");
+});
+
+// 新規登録（Create）
+app.post("/mahjong", (req, res) => {
+  // 新しいIDを決める（今あるIDの最大値 + 1）
+  let maxId = 0;
+  for( let row of mahjong ) {
+    if( row.id > maxId ) maxId = row.id;
+  }
+  mahjong.push({
+    id: maxId + 1,
+    date: req.body.date,
+    rule: req.body.rule,
+    rank: Number(req.body.rank),
+    score: Number(req.body.score),
+    yaku: req.body.yaku,
+    point: Number(req.body.point),
+    memo: req.body.memo
+  });
+  res.redirect("/mahjong");
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));

@@ -14,7 +14,9 @@
     <tr><th>一番良かった和了</th><td><%= data.yaku %></td></tr>
     <tr><th>その点数</th><td><%= data.point %> 点</td></tr>
     <tr><th>メモ</th><td><%= data.memo %></td></tr>
-  </table>
+    </table>
+  <p><a href="/mahjong/edit/<%= number %>">この対局を編集する</a></p>
+  <p><a href="/mahjong/delete/<%= number %>">この対局を削除する</a></p>
   <p><a href="/mahjong">一覧に戻る</a></p>
 </body>
 </html>
