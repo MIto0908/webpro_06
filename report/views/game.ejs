@@ -1,0 +1,20 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>ゲームコレクション</title>
+</head>
+<body>
+  <h2>ゲームコレクション</h2>
+  <table>
+    <tr><th>ID</th><th>タイトル</th><th>機種</th><th>状態</th><th>評価</th></tr>
+      <% for( let i = 0; i < data.length; i++ ) { %>
+        <tr><td><%= data[i].id %></td>
+        <td><a href="/game/<%= i %>"><%= data[i].title %></a></td>
+        <td><%= data[i].platform %></td>
+        <td><%= data[i].status %></td>
+        <td><%= data[i].rating %></td></tr>
+      <% } %>
+  </table>
+</body>
+</html>

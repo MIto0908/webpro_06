@@ -84,4 +84,31 @@ app.post("/kintetsu", (req, res) => {
   res.redirect("/kintetsu");
 });
 
+
+
+
+
+// 持っているゲームの一覧
+// status は「プレイ中」「クリア」「積みゲー」のどれか，rating は5点満点
+let game = [
+  { id:1, title:"Terraria",                 platform:"PC",     genre:"サンドボックス",       release:2011, status:"クリア",   rating:5 },
+  { id:2, title:"雀魂",                     platform:"PC",     genre:"対戦麻雀",             release:2019, status:"プレイ中", rating:4 },
+  { id:3, title:"ELDEN RING",               platform:"PS5",    genre:"アクションRPG",        release:2022, status:"プレイ中", rating:5 },
+  { id:4, title:"ゼルダの伝説 ティアーズ オブ ザ キングダム", platform:"Switch", genre:"アクションアドベンチャー", release:2023, status:"クリア",   rating:5 },
+  { id:5, title:"Minecraft",                platform:"PC",     genre:"サンドボックス",       release:2011, status:"クリア",   rating:4 },
+  { id:6, title:"Hollow Knight",            platform:"PC",     genre:"メトロイドヴァニア",   release:2017, status:"積みゲー", rating:3 },
+];
+
+// 一覧表示（Read）
+app.get("/game", (req, res) => {
+  res.render('game', { data: game });
+});
+
+// 詳細表示（Read）
+app.get("/game/:number", (req, res) => {
+  let number = req.params.number;
+  res.render('game_detail', { data: game[number], number: number });
+});
+
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
