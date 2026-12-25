@@ -6,15 +6,26 @@
 </head>
 <body>
   <h2>ゲームコレクション</h2>
+
+  <p>絞り込み：
+    <a href="/game">すべて</a> |
+    <a href="/game?status=プレイ中">プレイ中</a> |
+    <a href="/game?status=クリア">クリア</a> |
+    <a href="/game?status=積みゲー">積みゲー</a>
+  </p>
+
+  <p>表示中：<%= total %> 本　クリア率：<%= clearRate %> %　平均評価：<%= average %> / 5</p>
+
   <table>
     <tr><th>ID</th><th>タイトル</th><th>機種</th><th>状態</th><th>評価</th></tr>
-      <% for( let i = 0; i < data.length; i++ ) { %>
-        <tr><td><%= data[i].id %></td>
-        <td><a href="/game/<%= i %>"><%= data[i].title %></a></td>
-        <td><%= data[i].platform %></td>
-        <td><%= data[i].status %></td>
-        <td><%= data[i].rating %></td></tr>
+      <% for( let item of data ) { %>
+        <tr><td><%= item.row.id %></td>
+        <td><a href="/game/<%= item.number %>"><%= item.row.title %></a></td>
+        <td><%= item.row.platform %></td>
+        <td><%= item.row.status %></td>
+        <td><%= item.row.rating %></td></tr>
       <% } %>
   </table>
+  <p><a href="/public/game_new.html">新しいゲームを登録する</a></p>
 </body>
 </html>

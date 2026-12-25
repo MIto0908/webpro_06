@@ -84,10 +84,6 @@ app.post("/kintetsu", (req, res) => {
   res.redirect("/kintetsu");
 });
 
-
-
-
-
 // 持っているゲームの一覧
 // status は「プレイ中」「クリア」「積みゲー」のどれか，rating は5点満点
 let game = [
@@ -99,9 +95,34 @@ let game = [
   { id:6, title:"Hollow Knight",            platform:"PC",     genre:"メトロイドヴァニア",   release:2017, status:"積みゲー", rating:3 },
 ];
 
-// 一覧表示（Read）
+// 一覧表示（Read）．?status=クリア のように指定すると絞り込める
 app.get("/game", (req, res) => {
-  res.render('game', { data: game });
+  let status = req.query.status;
+
+  // 絞り込むと行数が変わるので，もとの配列の何番目かを一緒に持たせる
+  let list = [];
+  for( let i = 0; i < game.length; i++ ) {
+    if( status === undefined || game[i].status === status ) {
+      list.push({ row: game[i], number: i });
+    }
+  }
+
+  // 表示している分の集計
+  let total = list.length;
+  let clear = 0;
+  let sum = 0;
+  for( let item of list ) {
+    if( item.row.status === "クリア" ) clear = clear + 1;
+    sum = sum + item.row.rating;
+  }
+  let clearRate = 0;
+  let average = 0;
+  if( total > 0 ) {
+    clearRate = Math.round( clear / total * 100 );
+    average = Math.round( sum / total * 10 ) / 10;
+  }
+
+  res.render('game', { data: list, total: total, clearRate: clearRate, average: average });
 });
 
 // 詳細表示（Read）
