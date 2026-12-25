@@ -195,9 +195,47 @@ let mahjong = [
   { id:8, date:"2026-12-25", rule:"半荘戦", rank:3, score:23100, yaku:"混一色・役牌",                 point:7700,  memo:"" },
 ];
 
-// 一覧表示（Read）
+// 一覧表示（Read）．?rule=半荘戦 のように指定すると絞り込める
 app.get("/mahjong", (req, res) => {
-  res.render('mahjong', { data: mahjong });
+  let rule = req.query.rule;
+
+  // 絞り込むと行数が変わるので，もとの配列の何番目かを一緒に持たせる
+  let list = [];
+  for( let i = 0; i < mahjong.length; i++ ) {
+    if( rule === undefined || mahjong[i].rule === rule ) {
+      list.push({ row: mahjong[i], number: i });
+    }
+  }
+
+  // 表示している分の成績を集計する
+  let total = list.length;
+  let rankSum = 0;   // 順位の合計
+  let top = 0;       // 1位の回数
+  let second = 0;    // 1位か2位の回数
+  let maxPoint = 0;  // 一番大きかった和了の点数
+  for( let item of list ) {
+    rankSum = rankSum + item.row.rank;
+    if( item.row.rank === 1 ) top = top + 1;
+    if( item.row.rank <= 2 ) second = second + 1;
+    if( item.row.point > maxPoint ) maxPoint = item.row.point;
+  }
+  let averageRank = 0;
+  let topRate = 0;
+  let secondRate = 0;
+  if( total > 0 ) {
+    averageRank = Math.round( rankSum / total * 100 ) / 100;
+    topRate = Math.round( top / total * 100 );
+    secondRate = Math.round( second / total * 100 );
+  }
+
+  res.render('mahjong', {
+    data: list,
+    total: total,
+    averageRank: averageRank,
+    topRate: topRate,
+    secondRate: secondRate,
+    maxPoint: maxPoint
+  });
 });
 
 // 詳細表示（Read）

@@ -6,17 +6,32 @@
 </head>
 <body>
   <h2>麻雀の対局記録</h2>
+
+  <p>絞り込み：
+    <a href="/mahjong">すべて</a> |
+    <a href="/mahjong?rule=東風戦">東風戦</a> |
+    <a href="/mahjong?rule=半荘戦">半荘戦</a>
+  </p>
+
+  <p>
+    対局数：<%= total %> 局　
+    平均順位：<%= averageRank %> 位　
+    トップ率：<%= topRate %> %　
+    連対率：<%= secondRate %> %　
+    最高打点：<%= maxPoint %> 点
+  </p>
+
   <table>
     <tr><th>ID</th><th>日付</th><th>ルール</th><th>順位</th><th>最終持ち点</th><th>最高打点</th></tr>
-      <% for( let i = 0; i < data.length; i++ ) { %>
-        <tr><td><%= data[i].id %></td>
-        <td><a href="/mahjong/<%= i %>"><%= data[i].date %></a></td>
-        <td><%= data[i].rule %></td>
-        <td><%= data[i].rank %> 位</td>
-        <td><%= data[i].score %></td>
-        <td><%= data[i].point %></td></tr>
+      <% for( let item of data ) { %>
+        <tr><td><%= item.row.id %></td>
+        <td><a href="/mahjong/<%= item.number %>"><%= item.row.date %></a></td>
+        <td><%= item.row.rule %></td>
+        <td><%= item.row.rank %> 位</td>
+        <td><%= item.row.score %></td>
+        <td><%= item.row.point %></td></tr>
       <% } %>
-    </table>
+  </table>
   <p><a href="/public/mahjong_new.html">新しい対局を登録する</a></p>
 </body>
 </html>
