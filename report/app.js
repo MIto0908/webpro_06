@@ -8,7 +8,6 @@ app.set('views', __dirname + '/views');
 app.use("/public", express.static(__dirname + "/public"));
 app.use(express.urlencoded({ extended: true }));
 
-
 // トップページ
 app.get("/", (req, res) => {
   res.render('index');
@@ -34,6 +33,12 @@ let station = [
 app.get("/kintetsu", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   res.render('kintetsu', { data: station });
+});
+
+// 新規登録フォームの表示
+// 「/xxx/:number」は任意の1語に一致するので，必ずその前に定義する
+app.get("/kintetsu/create", (req, res) => {
+  res.redirect("/public/kintetsu_new.html");
 });
 
 // 詳細表示（Read）
@@ -129,6 +134,12 @@ app.get("/game", (req, res) => {
   }
 
   res.render('game', { data: list, total: total, clearRate: clearRate, average: average });
+});
+
+// 新規登録フォームの表示
+// 「/xxx/:number」は任意の1語に一致するので，必ずその前に定義する
+app.get("/game/create", (req, res) => {
+  res.redirect("/public/game_new.html");
 });
 
 // 詳細表示（Read）
@@ -242,6 +253,12 @@ app.get("/mahjong", (req, res) => {
     secondRate: secondRate,
     maxPoint: maxPoint
   });
+});
+
+// 新規登録フォームの表示
+// 「/xxx/:number」は任意の1語に一致するので，必ずその前に定義する
+app.get("/mahjong/create", (req, res) => {
+  res.redirect("/public/mahjong_new.html");
 });
 
 // 詳細表示（Read）
